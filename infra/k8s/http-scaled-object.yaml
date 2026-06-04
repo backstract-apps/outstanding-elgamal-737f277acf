@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: outstanding-elgamal-737f277acf-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-d15520-coll-6d57590e7816467582e0422a140575d2/ # e.g. /infallible-naveen-... outstanding-elgamal-737f277acf/
+  scaleTargetRef:
+    name: outstanding-elgamal-737f277acf-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: outstanding-elgamal-737f277acf-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
